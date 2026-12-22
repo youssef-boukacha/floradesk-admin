@@ -1,0 +1,18 @@
+
+services:
+  php:
+    build: .
+    container_name: floradesk-admin-php
+    ports:
+      - "8000:80"
+    volumes:
+      - ./public:/var/www/html
+      - ./functions:/var/www/functions
+      - ./config.php:/var/www/config.php
+    networks:
+      - floradesk-network
+
+networks:
+  floradesk-network:
+    external: true
+    name: floradesk-db_default
