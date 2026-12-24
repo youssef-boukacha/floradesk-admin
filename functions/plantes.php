@@ -1,17 +1,31 @@
+
 <?php
-require_once  __DIR__ . '/../config.php';
 
-$stmt= $pdo->query("select plante.nom AS nom_plante, categorie.nom  AS nom_categorie 
- from plante join categorie
- plante.seuil_alerte
- on plante.categorie_id = categorie.id
-  order by plante.nom ");
-  $plante = $stmt->fetchAll(PDO::FETCH_ASSOC);
-?>
-  foreach ($plante as $p): ?>
+require_once __DIR__ . '/../config.php';
 
-  <h3><?= htmlspecialchars($p['nom_plante'])?> </h3>
-  
+function getAllPlantes() {
+    global $pdo;
 
+    $stmt = $pdo->query("
+        SELECT
+            plante.nom AS nom_plante,
+            categorie.nom AS nom_categorie,
+            plante.prix_vente,
+            plante.stock,
+            plante.seuil_alerte
+        FROM plante
+        JOIN categorie
+            ON plante.categorie_id = categorie.id
+        ORDER BY plante.nom ASC
+    ");
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function planteById (id){
+  $stmt = $pdo->prepare ('SELECT * FROM plante WHERE id = ?' );
+  $stmt->execute([$_GET['id']]);
+  $plantebyId= $stmt->fetch(pod::FETCH_ASSOC);
+}
 
    
