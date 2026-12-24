@@ -4,4 +4,6 @@ $stmt = $pdo->query("select * from categorie order by nom");
 
 $categorie = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+
+
 ?>

@@ -27,3 +27,4 @@ $plantes = getAllPlantes();
 </main>
 </body>
 </html>
+

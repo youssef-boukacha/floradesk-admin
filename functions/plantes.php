@@ -18,14 +18,19 @@ function getAllPlantes() {
             ON plante.categorie_id = categorie.id
         ORDER BY plante.nom ASC
     ");
-
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
-function planteById (id){
-  $stmt = $pdo->prepare ('SELECT * FROM plante WHERE id = ?' );
-  $stmt->execute([$_GET['id']]);
-  $plantebyId= $stmt->fetch(pod::FETCH_ASSOC);
-}
+function planteById ($id){
+global $pdo; 
+$stmt = $pdo->prepare (
+  'SELECT * FROM plante WHERE id = ?'
+   );
+
+  $stmt->execute([$id]);
+
+return $stmt->fetch(PDO::FETCH_ASSOC);
+
+  }
 
    
